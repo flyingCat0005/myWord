@@ -42,3 +42,12 @@ export function delInstance(instanceId) {
     method: 'delete'
   })
 }
+
+
+// 查询审批记录（扩展接口，不冲突，可保留）
+export function getRecord(instanceId) {
+  return request({
+    url: '/system/record/list/' + instanceId,
+    method: 'get'
+  })
+}

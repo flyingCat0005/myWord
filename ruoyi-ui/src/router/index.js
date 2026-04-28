@@ -41,6 +41,28 @@ export const constantRoutes = [
       }
     ]
   },
+  // 审批管理模块
+  {
+    path: '/system/approval',
+    component: Layout,
+    redirect: '/system/approval/flow-config',
+    name: 'Approval',
+    meta: { title: '审批管理', icon: 'tree' },
+    children: [
+      {
+        path: 'flow-config',
+        name: 'FlowConfig',
+        component: () => import('@/views/approval/flowConfig'),
+        meta: { title: '流程配置', perms: ['system:flow:list'] }
+      },
+      {
+        path: 'approval-test',
+        name: 'ApprovalTest',
+        component: () => import('@/views/approval/approvalTest'),
+        meta: { title: '审批测试', perms: ['system:instance:list'] }
+      }
+    ]
+  },
   {
     path: '/login',
     component: () => import('@/views/login'),

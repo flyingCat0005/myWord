@@ -1,6 +1,8 @@
 package com.ruoyi.workflow.controller;
 
 import java.util.List;
+
+import com.ruoyi.workflow.domain.SysApprovalRecord;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +36,16 @@ public class SysApprovalInstanceController extends BaseController
     @Autowired
     private ISysApprovalInstanceService sysApprovalInstanceService;
 
+    /**
+     * 审批操作（同意/驳回）【新增核心接口】
+     */
+    @PreAuthorize("@ss.hasPermi('system:instance:approve')")
+    @Log(title = "审批操作", businessType = BusinessType.UPDATE)
+    @PostMapping("/approve")
+    public AjaxResult approve(@RequestBody SysApprovalRecord record)
+    {
+        return toAjax(sysApprovalInstanceService.approve(record));
+    }
     /**
      * 查询审批实例列表
      */
