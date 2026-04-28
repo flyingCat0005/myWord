@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.workflow.mapper.SysApprovalInstanceMapper">
+    
+    <resultMap type="SysApprovalInstance" id="SysApprovalInstanceResult">
+        <result property="instanceId"    column="instance_id"    />
+        <result property="flowId"    column="flow_id"    />
+        <result property="flowName"    column="flow_name"    />
+        <result property="applyUserId"    column="apply_user_id"    />
+        <result property="applyUserName"    column="apply_user_name"    />
+        <result property="applyDeptId"    column="apply_dept_id"    />
+        <result property="applyTime"    column="apply_time"    />
+        <result property="applyContent"    column="apply_content"    />
+        <result property="currentNodeId"    column="current_node_id"    />
+        <result property="currentNodeName"    column="current_node_name"    />
+        <result property="status"    column="status"    />
+        <result property="finishTime"    column="finish_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSysApprovalInstanceVo">
+        select instance_id, flow_id, flow_name, apply_user_id, apply_user_name, apply_dept_id, apply_time, apply_content, current_node_id, current_node_name, status, finish_time, create_by, create_time, update_by, update_time from sys_approval_instance
+    </sql>
+
+    <select id="selectSysApprovalInstanceList" parameterType="SysApprovalInstance" resultMap="SysApprovalInstanceResult">
+        <include refid="selectSysApprovalInstanceVo"/>
+        <where>  
+            <if test="flowId != null "> and flow_id = #{flowId}</if>
+            <if test="flowName != null  and flowName != ''"> and flow_name like concat('%', #{flowName}, '%')</if>
+            <if test="applyUserId != null "> and apply_user_id = #{applyUserId}</if>
+            <if test="applyUserName != null  and applyUserName != ''"> and apply_user_name like concat('%', #{applyUserName}, '%')</if>
+            <if test="applyDeptId != null "> and apply_dept_id = #{applyDeptId}</if>
+            <if test="applyTime != null "> and apply_time = #{applyTime}</if>
+            <if test="applyContent != null  and applyContent != ''"> and apply_content = #{applyContent}</if>
+            <if test="currentNodeId != null "> and current_node_id = #{currentNodeId}</if>
+            <if test="currentNodeName != null  and currentNodeName != ''"> and current_node_name like concat('%', #{currentNodeName}, '%')</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="finishTime != null "> and finish_time = #{finishTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysApprovalInstanceByInstanceId" parameterType="Long" resultMap="SysApprovalInstanceResult">
+        <include refid="selectSysApprovalInstanceVo"/>
+        where instance_id = #{instanceId}
+    </select>
+
+    <insert id="insertSysApprovalInstance" parameterType="SysApprovalInstance" useGeneratedKeys="true" keyProperty="instanceId">
+        insert into sys_approval_instance
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="flowId != null">flow_id,</if>
+            <if test="flowName != null and flowName != ''">flow_name,</if>
+            <if test="applyUserId != null">apply_user_id,</if>
+            <if test="applyUserName != null and applyUserName != ''">apply_user_name,</if>
+            <if test="applyDeptId != null">apply_dept_id,</if>
+            <if test="applyTime != null">apply_time,</if>
+            <if test="applyContent != null">apply_content,</if>
+            <if test="currentNodeId != null">current_node_id,</if>
+            <if test="currentNodeName != null">current_node_name,</if>
+            <if test="status != null">status,</if>
+            <if test="finishTime != null">finish_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="flowId != null">#{flowId},</if>
+            <if test="flowName != null and flowName != ''">#{flowName},</if>
+            <if test="applyUserId != null">#{applyUserId},</if>
+            <if test="applyUserName != null and applyUserName != ''">#{applyUserName},</if>
+            <if test="applyDeptId != null">#{applyDeptId},</if>
+            <if test="applyTime != null">#{applyTime},</if>
+            <if test="applyContent != null">#{applyContent},</if>
+            <if test="currentNodeId != null">#{currentNodeId},</if>
+            <if test="currentNodeName != null">#{currentNodeName},</if>
+            <if test="status != null">#{status},</if>
+            <if test="finishTime != null">#{finishTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysApprovalInstance" parameterType="SysApprovalInstance">
+        update sys_approval_instance
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="flowId != null">flow_id = #{flowId},</if>
+            <if test="flowName != null and flowName != ''">flow_name = #{flowName},</if>
+            <if test="applyUserId != null">apply_user_id = #{applyUserId},</if>
+            <if test="applyUserName != null and applyUserName != ''">apply_user_name = #{applyUserName},</if>
+            <if test="applyDeptId != null">apply_dept_id = #{applyDeptId},</if>
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+            <if test="applyContent != null">apply_content = #{applyContent},</if>
+            <if test="currentNodeId != null">current_node_id = #{currentNodeId},</if>
+            <if test="currentNodeName != null">current_node_name = #{currentNodeName},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="finishTime != null">finish_time = #{finishTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where instance_id = #{instanceId}
+    </update>
+
+    <delete id="deleteSysApprovalInstanceByInstanceId" parameterType="Long">
+        delete from sys_approval_instance where instance_id = #{instanceId}
+    </delete>
+
+    <delete id="deleteSysApprovalInstanceByInstanceIds" parameterType="String">
+        delete from sys_approval_instance where instance_id in 
+        <foreach item="instanceId" collection="array" open="(" separator="," close=")">
+            #{instanceId}
+        </foreach>
+    </delete>
+</mapper>

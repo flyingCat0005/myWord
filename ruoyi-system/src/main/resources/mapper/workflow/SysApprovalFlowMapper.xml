@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.workflow.mapper.SysApprovalFlowMapper">
+    
+    <resultMap type="SysApprovalFlow" id="SysApprovalFlowResult">
+        <result property="flowId"    column="flow_id"    />
+        <result property="flowName"    column="flow_name"    />
+        <result property="flowCode"    column="flow_code"    />
+        <result property="flowDesc"    column="flow_desc"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSysApprovalFlowVo">
+        select flow_id, flow_name, flow_code, flow_desc, status, create_by, create_time, update_by, update_time from sys_approval_flow
+    </sql>
+
+    <select id="selectSysApprovalFlowList" parameterType="SysApprovalFlow" resultMap="SysApprovalFlowResult">
+        <include refid="selectSysApprovalFlowVo"/>
+        <where>  
+            <if test="flowName != null  and flowName != ''"> and flow_name like concat('%', #{flowName}, '%')</if>
+            <if test="flowCode != null  and flowCode != ''"> and flow_code = #{flowCode}</if>
+            <if test="flowDesc != null  and flowDesc != ''"> and flow_desc = #{flowDesc}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysApprovalFlowByFlowId" parameterType="Long" resultMap="SysApprovalFlowResult">
+        <include refid="selectSysApprovalFlowVo"/>
+        where flow_id = #{flowId}
+    </select>
+
+    <insert id="insertSysApprovalFlow" parameterType="SysApprovalFlow" useGeneratedKeys="true" keyProperty="flowId">
+        insert into sys_approval_flow
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="flowName != null and flowName != ''">flow_name,</if>
+            <if test="flowCode != null and flowCode != ''">flow_code,</if>
+            <if test="flowDesc != null">flow_desc,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="flowName != null and flowName != ''">#{flowName},</if>
+            <if test="flowCode != null and flowCode != ''">#{flowCode},</if>
+            <if test="flowDesc != null">#{flowDesc},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysApprovalFlow" parameterType="SysApprovalFlow">
+        update sys_approval_flow
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="flowName != null and flowName != ''">flow_name = #{flowName},</if>
+            <if test="flowCode != null and flowCode != ''">flow_code = #{flowCode},</if>
+            <if test="flowDesc != null">flow_desc = #{flowDesc},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where flow_id = #{flowId}
+    </update>
+
+    <delete id="deleteSysApprovalFlowByFlowId" parameterType="Long">
+        delete from sys_approval_flow where flow_id = #{flowId}
+    </delete>
+
+    <delete id="deleteSysApprovalFlowByFlowIds" parameterType="String">
+        delete from sys_approval_flow where flow_id in 
+        <foreach item="flowId" collection="array" open="(" separator="," close=")">
+            #{flowId}
+        </foreach>
+    </delete>
+</mapper>
